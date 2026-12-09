@@ -4,5 +4,3 @@
 @media(max-width:800px){.mobile-quick{position:fixed;right:10px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:7px}.mobile-quick a,.mobile-quick button{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border:1px solid #fff9;border-radius:50%;box-shadow:0 3px 12px #0a253c40;font:700 12px 'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1;color:#fff;background:#10354c;text-decoration:none;cursor:pointer}.mobile-quick [data-action=consult]{background:#b38369}.mobile-quick [data-action=top]{background:#fff;color:#17364a;border-color:#b9c9d1}.mobile-quick a:focus-visible,.mobile-quick button:focus-visible{outline:3px solid #e0b386;outline-offset:2px}}
 @media(max-width:800px){.mobile-quick [data-action=consult]{white-space:nowrap;font-size:11px;letter-spacing:-.04em}}
 @media(max-width:800px){.mobile-quick svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
-
-@media(max-width:800px){.mobile-section#mobile-vr .tabs,.mobile-section#mobile-vr .mobile-vr-panel{display:none!important}}
