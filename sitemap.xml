@@ -1,20 +1,139 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cheongna-theliv.vercel.app/community.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/complex.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/dada.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/dh.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/gg.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/guest.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/gy.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/ij.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/interior.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/location.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/planning.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/premium.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/system.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/unit.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/video.html</loc></url>
-  <url><loc>https://cheongna-theliv.vercel.app/vr.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/night.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 야경 조감도</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/planning.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/planning.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 사업개요</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/location.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/location.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 입지환경</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/complex.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/complex.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 단지설계</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/dh.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/dh.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 동호수 배치도</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/system.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/system01.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 특화시스템</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/community.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/community.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 커뮤니티</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/vr.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/night.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 E-모델하우스</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/unit.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/unit01.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 76㎡·84㎡A·84㎡B 평면도</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/interior.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/interior01.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 인테리어 갤러리</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/video.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/video/unit76.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 세대영상</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/gg.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/gg_v2.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 공급안내</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/gy.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/gy_v2.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 계약안내</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/ij.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/ij.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 인지세 안내</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/premium.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/premium.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 프리미엄8</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/dada.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/sub/dada.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 Dada 주방가구</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cheongna-theliv.vercel.app/guest.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://cheongna-theliv.vercel.app/night.jpg</image:loc>
+      <image:title>청라 더리브 티아모 까사 관심고객등록</image:title>
+    </image:image>
+  </url>
 </urlset>
