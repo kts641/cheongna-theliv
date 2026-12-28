@@ -2468,6 +2468,123 @@ a {
   text-align: center;
 }
 
+/* PC Phone Number Modal */
+.phone-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background: rgba(6, 6, 9, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-expo);
+}
+
+.phone-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.phone-modal {
+  position: relative;
+  width: min(440px, 100%);
+  background: var(--card-white);
+  color: var(--card-ink);
+  border-radius: 22px;
+  padding: 32px 30px 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.phone-modal-backdrop.open .phone-modal {
+  transform: translateY(0) scale(1);
+}
+
+.phone-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.phone-modal-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: #09090b;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+
+.phone-modal-sub {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #52525b;
+  line-height: 1.6;
+}
+
+.phone-modal-box {
+  margin-top: 20px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: #0d1017;
+  color: #ffffff;
+  border: 1px solid rgba(212, 181, 134, 0.35);
+}
+
+.phone-modal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--champagne-bright);
+}
+
+.phone-modal-number {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  user-select: all;
+}
+
+.phone-modal-meta {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.phone-modal-place {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: #52525b;
+}
+
+.phone-modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.phone-copy-status {
+  margin-top: 10px;
+  min-height: 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
 /* Floating Quick Dock */
 .floating-dock {
   position: fixed;

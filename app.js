@@ -701,8 +701,107 @@
     if (e.key === 'Escape') {
       closeLightbox();
       closeMobileMenu();
+      closePhoneModal();
     }
   });
+
+  // =========================================================================
+  // 10.5 PC PHONE NUMBER MODAL (Mobile keeps native tel: dialing)
+  // =========================================================================
+  const phoneModalBackdrop = $('#phoneModalBackdrop');
+  const phoneModalClose = $('#phoneModalClose');
+  const phoneModalNumber = $('#phoneModalNumber');
+  const copyPhoneBtn = $('#copyPhoneBtn');
+  const phoneToContactBtn = $('#phoneToContactBtn');
+  const phoneCopyStatus = $('#phoneCopyStatus');
+  let copyTimer = null;
+
+  function isMobileDevice() {
+    return (
+      window.matchMedia('(max-width: 900px)').matches ||
+      window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    );
+  }
+
+  function formatDisplayPhone(rawTel) {
+    const digits = rawTel.replace(/\D/g, '');
+    if (/^010\d{8}$/.test(digits)) {
+      return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+    }
+    return DATA.brand.phone;
+  }
+
+  function openPhoneModal(numberText) {
+    if (!phoneModalBackdrop) return;
+    phoneModalNumber.textContent = numberText || DATA.brand.phone;
+    phoneCopyStatus.textContent = '';
+    copyPhoneBtn.textContent = '번호 복사하기';
+    phoneModalBackdrop.classList.add('open');
+  }
+
+  function closePhoneModal() {
+    if (!phoneModalBackdrop) return;
+    phoneModalBackdrop.classList.remove('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const telLink = e.target.closest('a[href^="tel:"]');
+    if (!telLink) return;
+    if (isMobileDevice()) return;
+    e.preventDefault();
+    closeMobileMenu();
+    openPhoneModal(formatDisplayPhone(telLink.getAttribute('href') || ''));
+  });
+
+  if (phoneModalClose) {
+    phoneModalClose.addEventListener('click', closePhoneModal);
+  }
+  if (phoneModalBackdrop) {
+    phoneModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === phoneModalBackdrop) closePhoneModal();
+    });
+  }
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', async () => {
+      const text = phoneModalNumber.textContent.trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        copyPhoneBtn.textContent = '복사 완료 ✓';
+        phoneCopyStatus.textContent = `${text} 번호가 클립보드에 복사되었습니다.`;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyPhoneBtn.textContent = '번호 복사하기';
+        }, 2200);
+      } catch (_) {
+        phoneCopyStatus.textContent = `대표번호 ${text} 를 확인해 주세요.`;
+      }
+    });
+  }
+  if (phoneToContactBtn) {
+    phoneToContactBtn.addEventListener('click', () => {
+      closePhoneModal();
+      const contactSec = $('#contact');
+      if (contactSec) {
+        contactSec.scrollIntoView({ behavior: 'smooth' });
+      }
+      const guestName = $('#guestName');
+      if (guestName) {
+        setTimeout(() => guestName.focus({ preventScroll: true }), 450);
+      }
+    });
+  }
 
   $('#scrollTopBtn').addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
