@@ -1,13 +1,7 @@
 {
   "headers": [
     {
-      "source": "/mobile-stream.html",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, follow" }
-      ]
-    },
-    {
-      "source": "/(sub|banners|video)/(.+)",
+      "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
       ]
@@ -19,5 +13,15 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
+  ],
+  "redirects": [
+    { "source": "/planning.html", "destination": "/#overview", "permanent": true },
+    { "source": "/location.html", "destination": "/#location", "permanent": true },
+    { "source": "/vr.html", "destination": "/#emodel", "permanent": true },
+    { "source": "/unit.html", "destination": "/#floorplan", "permanent": true },
+    { "source": "/interior.html", "destination": "/#interior", "permanent": true },
+    { "source": "/video.html", "destination": "/#video", "permanent": true },
+    { "source": "/guest.html", "destination": "/#contact", "permanent": true },
+    { "source": "/(complex|dh|system|community|gg|gy|ij|premium|dada|mobile-stream).html", "destination": "/", "permanent": true }
   ]
 }
