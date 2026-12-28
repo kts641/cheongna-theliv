@@ -2582,13 +2582,6 @@ a {
   user-select: all;
 }
 
-.phone-modal-meta {
-  display: block;
-  margin-top: 6px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.72);
-}
-
 .phone-modal-place {
   margin-top: 14px;
   font-size: 12.5px;
