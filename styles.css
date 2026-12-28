@@ -487,32 +487,225 @@ a {
 .hero-bg-wrap {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   overflow: hidden;
 }
 
-.hero-bg-img {
+.hero-3d-svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 34%;
-  transform: scale(1.02);
-  transition: transform 0.95s var(--ease-expo), filter 0.85s var(--ease-expo), opacity 0.85s var(--ease-expo);
+  display: block;
+  transform: scale(1.01);
+  transition: transform 0.9s var(--ease-expo), filter 0.8s var(--ease-expo);
 }
 
-.hero-stage.is-plan-view .hero-bg-img {
-  transform: scale(1.1);
+.hero-stage.is-plan-view .hero-3d-svg {
+  transform: scale(1.09);
   filter: blur(12px) brightness(0.24) saturate(0.75);
+  pointer-events: none;
 }
 
-.hero-scrim-top {
+.hero-scrim-3d {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  z-index: 5;
   background:
-    linear-gradient(180deg, rgba(8, 8, 10, 0.68) 0%, rgba(8, 8, 10, 0.18) 32%, rgba(8, 8, 10, 0.35) 62%, rgba(8, 8, 10, 0.94) 100%),
-    linear-gradient(90deg, rgba(8, 8, 10, 0.72) 0%, rgba(8, 8, 10, 0.22) 48%, rgba(8, 8, 10, 0.45) 100%);
-  z-index: 2;
-  transition: opacity 0.6s ease;
+    linear-gradient(180deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.08) 26%, rgba(7, 9, 13, 0.04) 64%, rgba(7, 9, 13, 0.92) 100%);
+}
+
+/* Interactive Warm-Lit Room Hotspots inside 16:9 SVG */
+.lit-room-hotspot {
+  cursor: pointer;
+  outline: none;
+}
+
+.lit-room-poly {
+  fill: rgba(255, 214, 145, 0.04);
+  stroke: rgba(255, 226, 174, 0.45);
+  stroke-width: 2;
+  transition: fill 0.3s var(--ease-expo), stroke 0.3s var(--ease-expo), stroke-width 0.3s ease, filter 0.35s ease;
+}
+
+.lit-room-hotspot:hover .lit-room-poly,
+.lit-room-hotspot:focus-visible .lit-room-poly,
+.lit-room-poly.hovered {
+  fill: rgba(255, 220, 158, 0.24);
+  stroke: #fff3d6;
+  stroke-width: 3.2;
+  filter: url(#roomWarmGlow);
+}
+
+.lit-room-tag {
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.lit-tag-bg {
+  fill: rgba(10, 11, 15, 0.82);
+  stroke: rgba(240, 223, 194, 0.65);
+  stroke-width: 1.4;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.lit-room-hotspot:hover .lit-tag-bg,
+.lit-room-hotspot.hovered .lit-tag-bg {
+  fill: #f0dfc2;
+  stroke: #ffffff;
+}
+
+.lit-tag-dot {
+  fill: #f0dfc2;
+  transition: fill 0.25s ease;
+}
+
+.lit-room-hotspot:hover .lit-tag-dot,
+.lit-room-hotspot.hovered .lit-tag-dot {
+  fill: #0a0a0c;
+}
+
+.lit-tag-text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  fill: #ffffff;
+  letter-spacing: -0.01em;
+  transition: fill 0.25s ease;
+}
+
+.lit-room-hotspot:hover .lit-tag-text,
+.lit-room-hotspot.hovered .lit-tag-text {
+  fill: #0a0a0c;
+}
+
+/* Full-Screen 3D Hero Non-Blocking Overlay (Top-Left Unified Benefits + Top Sky Intro) */
+.hero-3d-overlay {
+  position: relative;
+  z-index: 10;
+  width: min(1400px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 92px 0 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-expo), transform 0.6s var(--ease-expo);
+}
+
+.hero-stage.is-plan-view .hero-3d-overlay {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.hero-top-row {
+  display: grid;
+  grid-template-columns: 228px 1fr 228px;
+  align-items: start;
+  gap: 16px;
+}
+
+@keyframes warmBoxGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 18px rgba(255, 208, 132, 0.13),
+      inset 0 0 16px rgba(255, 218, 150, 0.08),
+      0 14px 32px rgba(0, 0, 0, 0.36);
+    border-color: rgba(255, 224, 166, 0.32);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(255, 212, 138, 0.22),
+      inset 0 0 22px rgba(255, 224, 162, 0.13),
+      0 16px 36px rgba(0, 0, 0, 0.38);
+    border-color: rgba(255, 232, 184, 0.48);
+  }
+}
+
+.hero-benefit-unified {
+  pointer-events: auto;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: radial-gradient(circle at 22% 16%, rgba(255, 218, 152, 0.13), rgba(16, 15, 14, 0.56) 74%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 224, 166, 0.34);
+  animation: warmBoxGlow 4.2s ease-in-out infinite;
+}
+
+.hero-benefit-unified .overline {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 232, 189, 0.85);
+  margin-bottom: 6px !important;
+  text-shadow: 0 0 8px rgba(255, 214, 140, 0.35);
+}
+
+.unified-benefit-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.unified-benefit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 224, 166, 0.1);
+}
+
+.unified-benefit-row:first-child {
+  padding-top: 1px;
+}
+
+.unified-benefit-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.unified-benefit-row .hero-benefit-kicker {
+  font-size: 10px;
+  color: rgba(255, 234, 194, 0.72);
+}
+
+.unified-benefit-row .hero-benefit-main {
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 8px rgba(255, 216, 148, 0.16);
+}
+
+.unified-benefit-row.accent .hero-benefit-main {
+  font-size: 15.5px;
+  color: rgba(255, 242, 214, 0.96);
+  text-shadow: 0 0 10px rgba(255, 216, 148, 0.3);
+}
+
+.hero-sky-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.hero-sky-intro .hero-badge {
+  margin-bottom: 0;
+}
+
+.hero-sky-headline {
+  font-size: clamp(21px, 2.3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+}
+
+.hero-sky-headline span {
+  color: var(--champagne-bright);
 }
 
 /* Subtle Architectural Grid Layer (visible in Top-Down Plan Mode) */
@@ -534,26 +727,45 @@ a {
 }
 
 /* Jiro Mount Signature Massive Bottom-Lit Condensed Headline */
+@keyframes titleLightSweep {
+  0% {
+    background-position: 120% 0%;
+    filter: drop-shadow(0 0 14px rgba(255, 214, 144, 0.14));
+  }
+  50% {
+    background-position: -20% 0%;
+    filter: drop-shadow(0 0 26px rgba(255, 222, 162, 0.34));
+  }
+  100% {
+    background-position: 120% 0%;
+    filter: drop-shadow(0 0 14px rgba(255, 214, 144, 0.14));
+  }
+}
+
 .hero-giant-title {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 14px;
-  z-index: 3;
+  bottom: 4px;
+  z-index: 6;
   text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(58px, 9.4vw, 178px);
+  font-size: clamp(54px, 9vw, 170px);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 0.9;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0.9) 100%);
+  background-image:
+    linear-gradient(110deg, rgba(255, 232, 190, 0.18) 25%, rgba(255, 245, 222, 0.88) 48%, rgba(240, 212, 160, 0.62) 55%, rgba(255, 232, 190, 0.18) 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 240, 212, 0.18) 45%, rgba(255, 244, 222, 0.72) 100%);
+  background-size: 220% 100%, 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: titleLightSweep 6.5s ease-in-out infinite;
   transition: opacity 0.6s var(--ease-expo), transform 0.75s var(--ease-expo);
 }
 
@@ -2205,13 +2417,12 @@ a {
   flex-wrap: wrap;
 }
 
-/* Lightbox Modal */
+/* Lightbox Modal (Zero-lag GPU composite) */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(5, 5, 7, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(6, 6, 9, 0.94);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2219,7 +2430,8 @@ a {
   padding: 28px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease;
+  will-change: opacity;
+  transition: opacity 0.14s ease-out;
 }
 
 .lightbox.open {
@@ -2325,6 +2537,17 @@ a {
   .tower-callout {
     display: none;
   }
+  .hero-top-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hero-benefit-unified {
+    max-width: 300px;
+  }
+  .hero-sky-intro {
+    align-items: flex-start;
+    text-align: left;
+  }
   .highlight-strip,
   .location-pillars {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2334,6 +2557,92 @@ a {
   }
   .interior-card.featured {
     grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-stage {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: 72px;
+    padding-bottom: 28px;
+    background: #080a0f;
+  }
+  .hero-stage.is-plan-view {
+    min-height: 100vh;
+    padding-top: 0;
+  }
+  .hero-3d-overlay {
+    position: relative;
+    min-height: auto;
+    width: calc(100% - 28px);
+    padding: 8px 0 18px;
+    order: 1;
+  }
+  .hero-top-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hero-sky-intro {
+    order: 1;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-benefit-unified {
+    order: 2;
+    max-width: 100%;
+    padding: 10px 13px;
+  }
+  .unified-benefit-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .unified-benefit-row {
+    padding: 0;
+    border-bottom: none;
+  }
+  .unified-benefit-row .hero-benefit-kicker {
+    font-size: 9.5px;
+  }
+  .unified-benefit-row .hero-benefit-main {
+    font-size: 12.5px;
+  }
+  .unified-benefit-row.accent .hero-benefit-main {
+    font-size: 14px;
+  }
+  /* Show full 16:9 3D V-shaped building & all 3 warm-lit rooms uncropped on mobile */
+  .hero-bg-wrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    order: 2;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hero-stage.is-plan-view .hero-bg-wrap {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+    border: none;
+  }
+  .hero-3d-svg {
+    transform: none;
+  }
+  .hero-scrim-3d {
+    background: linear-gradient(180deg, rgba(8, 10, 15, 0.25) 0%, transparent 25%, transparent 78%, rgba(8, 10, 15, 0.45) 100%);
+  }
+  .hero-giant-title {
+    position: relative;
+    bottom: auto;
+    order: 3;
+    margin-top: 10px;
+    font-size: 12.2vw;
+  }
+  .lit-tag-text {
+    font-size: 17px;
   }
 }
 
@@ -2371,8 +2680,13 @@ a {
     aspect-ratio: 4 / 3;
   }
   .hero-type-pills,
-  .hero-benefits-grid {
+  .hero-benefits-grid,
+  .hero-quick-units {
     grid-template-columns: 1fr;
+  }
+  .hero-3d-overlay {
+    width: calc(100% - 28px);
+    padding: 6px 0 16px;
   }
   .register-card,
   .unit-info-card,

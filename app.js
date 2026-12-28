@@ -143,7 +143,10 @@
   }
 
   function setHoverUnit(unitId, isHover) {
-    $$(`.unit-poly.selectable[data-unit="${unitId}"]`).forEach((el) =>
+    $$(`.lit-room-hotspot[data-unit="${unitId}"]`).forEach((el) =>
+      el.classList.toggle('hovered', isHover)
+    );
+    $$(`.lit-room-poly[data-unit="${unitId}"]`).forEach((el) =>
       el.classList.toggle('hovered', isHover)
     );
     $$(`.hero-type-btn[data-unit="${unitId}"]`).forEach((el) =>
@@ -234,7 +237,7 @@
     heroStage.classList.remove('is-plan-view');
   }
 
-  $$('.floor-unit-group, .hero-type-btn').forEach((el) => {
+  $$('.lit-room-hotspot, .hero-type-btn').forEach((el) => {
     const unitId = el.dataset.unit;
     el.addEventListener('mouseenter', () => setHoverUnit(unitId, true));
     el.addEventListener('mouseleave', () => setHoverUnit(unitId, false));
@@ -455,23 +458,21 @@
   });
 
   // =========================================================================
-  // 7. 인테리어 (FILTERABLE GALLERY)
+  // 7. 인테리어 (ZERO-DELAY FILTERABLE GALLERY — Render Once, Toggle Visibility)
   // =========================================================================
   const interiorGrid = $('#interiorGrid');
+  let interiorCardsBuilt = false;
 
-  function renderInteriors(filter) {
-    state.interiorFilter = filter;
-    const list =
-      filter === 'ALL'
-        ? DATA.interiors
-        : DATA.interiors.filter((item) => item.type === filter);
+  function buildInteriorCardsOnce() {
+    if (interiorCardsBuilt) return;
+    interiorCardsBuilt = true;
 
-    interiorGrid.innerHTML = list
+    interiorGrid.innerHTML = DATA.interiors
       .map(
         (item, idx) => `
-      <article class="interior-card${filter === 'ALL' && idx === 0 ? ' featured' : ''}" data-int-src="${item.src}" data-int-cap="${item.title} — ${item.caption}">
+      <article class="interior-card${idx === 0 ? ' featured' : ''}" data-int-type="${item.type}" data-int-idx="${idx}" data-int-src="${item.src}" data-int-cap="${item.title} — ${item.caption}">
         <div class="interior-thumb">
-          <img src="${item.src}" alt="${item.title}" decoding="async" />
+          <img src="${item.src}" alt="${item.title}" decoding="sync" />
         </div>
         <div class="interior-meta">
           <span class="interior-tag">${item.type === 'ALL' ? 'COMMUNITY' : `TYPE ${item.type}`}</span>
@@ -486,6 +487,17 @@
       card.addEventListener('click', () =>
         openLightbox(card.dataset.intSrc, card.dataset.intCap)
       );
+    });
+  }
+
+  function renderInteriors(filter) {
+    state.interiorFilter = filter;
+    buildInteriorCardsOnce();
+
+    $$('.interior-card', interiorGrid).forEach((card) => {
+      const match = filter === 'ALL' || card.dataset.intType === filter;
+      card.style.display = match ? '' : 'none';
+      card.classList.toggle('featured', filter === 'ALL' && card.dataset.intIdx === '0');
     });
 
     $$('[data-int-filter]').forEach((btn) =>
@@ -661,7 +673,10 @@
   const lightboxClose = $('#lightboxClose');
 
   function openLightbox(src, caption = '') {
-    lightboxImg.src = src;
+    lightboxImg.decoding = 'sync';
+    if (lightboxImg.getAttribute('src') !== src) {
+      lightboxImg.src = src;
+    }
     lightboxImg.alt = caption;
     lightboxCaption.textContent = caption;
     lightbox.classList.add('open');
@@ -703,7 +718,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
     $$('.reveal').forEach((el) => revealObs.observe(el));
 
@@ -736,10 +751,8 @@
   renderVideoPlaylist();
   initObservers();
 
-  // Immediately preload & decode all 12 plan/ISO PNGs after first paint
-  if (typeof requestIdleCallback === 'function') {
-    requestIdleCallback(preloadAllPlansAndLocation, { timeout: 1200 });
-  } else {
-    setTimeout(preloadAllPlansAndLocation, 250);
-  }
+  // Immediately preload & decode all plan/ISO & interior images right after first paint
+  requestAnimationFrame(() => {
+    preloadAllPlansAndLocation();
+  });
 })();

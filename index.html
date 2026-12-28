@@ -197,164 +197,98 @@
 
   <main>
     <!-- ======================================================================
-         HERO STAGE — Building Shape -> Floor 3-Type Selector -> Floor Plan
+         HERO STAGE — Full-Screen 3D Warm-Lit 3 Rooms -> Floor Plan Transition
          ====================================================================== -->
-    <section class="hero-stage" id="heroStage" aria-label="청라 더리브 티아모 까사 메인 인터랙티브 뷰">
+    <section class="hero-stage" id="heroStage" aria-label="청라 더리브 티아모 까사 3D 불 켜진 호실 인터랙티브 뷰">
       <div class="hero-bg-wrap">
-        <img
-          src="assets/images/hero-building.jpg"
-          alt="청라 더리브 티아모 까사 46층 랜드마크 건물 외관 투시도"
-          class="hero-bg-img"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim-top"></div>
+        <!-- Pixel-Locked 16:9 SVG Stage: 3D Warm-Lit Residence + 3 Interactive Room Hotspots -->
+        <svg class="hero-3d-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="청라 더리브 티아모 까사 3D 야경 건물과 불 켜진 3개 타입 호실(76㎡, 84㎡B, 84㎡A)">
+          <defs>
+            <filter id="roomWarmGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <image href="assets/images/hero-3d-rooms.jpg?v=4" x="0" y="0" width="1600" height="900" preserveAspectRatio="none" />
+
+          <!-- FRONT-CENTER CORNER WARM-LIT ROOM: 3호 · 84㎡B (2군 · 104실 · 3면개방 코너) -->
+          <g class="lit-room-hotspot" data-unit="84B" tabindex="0" role="button" aria-label="3호 84B 남향 코너 불 켜진 호실 클릭하여 평면도 보기">
+            <polygon class="lit-room-poly" data-unit="84B" points="560,434 800,502 1038,435 1038,594 800,692 560,594" />
+            <g class="lit-room-tag" transform="translate(800, 412)">
+              <rect x="-102" y="-20" width="204" height="34" rx="17" class="lit-tag-bg" />
+              <circle cx="-82" cy="-3" r="4" class="lit-tag-dot" />
+              <text x="6" y="2" text-anchor="middle" class="lit-tag-text">3호 · 84㎡B 코너 ↗</text>
+            </g>
+          </g>
+
+          <!-- MID-RIGHT WARM-LIT ROOM: 2호 · 84㎡A (2군 · 208실) -->
+          <g class="lit-room-hotspot" data-unit="84A" tabindex="0" role="button" aria-label="2호 84A 불 켜진 호실 클릭하여 평면도 보기">
+            <polygon class="lit-room-poly" data-unit="84A" points="1092,414 1270,368 1270,514 1092,574" />
+            <g class="lit-room-tag" transform="translate(1168, 344)">
+              <rect x="-88" y="-20" width="176" height="34" rx="17" class="lit-tag-bg" />
+              <circle cx="-68" cy="-3" r="4" class="lit-tag-dot" />
+              <text x="6" y="2" text-anchor="middle" class="lit-tag-text">2호 · 84㎡A ↗</text>
+            </g>
+          </g>
+
+          <!-- BACK-RIGHT WARM-LIT ROOM: 1호 · 76㎡ (1군 · 208실) -->
+          <g class="lit-room-hotspot" data-unit="76" tabindex="0" role="button" aria-label="1호 76제곱미터 불 켜진 호실 클릭하여 평면도 보기">
+            <polygon class="lit-room-poly" data-unit="76" points="1312,355 1444,319 1444,444 1312,496" />
+            <g class="lit-room-tag" transform="translate(1366, 294)">
+              <rect x="-82" y="-20" width="164" height="34" rx="17" class="lit-tag-bg" />
+              <circle cx="-62" cy="-3" r="4" class="lit-tag-dot" />
+              <text x="6" y="2" text-anchor="middle" class="lit-tag-text">1호 · 76㎡ ↗</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="hero-scrim-3d"></div>
         <div class="hero-blueprint-grid"></div>
       </div>
 
       <!-- Jiro Signature Bottom-Lit Massive Condensed Typography -->
       <div class="hero-giant-title" aria-hidden="true">THE LIV TIAMO CASA</div>
 
-      <!-- STATE A: Building Overview + 4 Special Benefits + Single-Floor 3-Type Selector -->
-      <div class="hero-building-ui" id="heroBuildingUI">
-        <div class="hero-editorial">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span class="hero-badge-text">CHEONGNA 46F SKYBRIDGE LANDMARK</span>
-          </div>
-          <h1 class="hero-headline">
-            눈앞의 <span>7호선 커낼웨이역</span>,<br />
-            청라 하이엔드의 정점
-          </h1>
-          <p class="hero-subcopy">
-            최고 46층 3개 동과 20층 스카이브릿지, 이탈리아 Dada 주방가구가 완성한
-            청라국제도시 중심 523실 랜드마크. 우측 기준층 도면에서 원하는 타입 호실을 선택해
-            평면도와 상세 제원을 즉시 확인하세요.
-          </p>
+      <!-- STATE A: Clean Top-Left Unified Benefits Box + Top Sky Intro (3D Rooms 100% Unobstructed!) -->
+      <div class="hero-3d-overlay" id="heroBuildingUI">
+        <div class="hero-top-row">
+          <!-- Unified 4-Benefit Card at Top-Left -->
+          <aside class="hero-benefit-unified" aria-label="청라 더리브 티아모 까사 특별 분양 혜택">
+            <p class="overline" style="margin-bottom: 10px;">SPECIAL BENEFITS</p>
+            <div class="unified-benefit-list">
+              <div class="unified-benefit-row accent">
+                <span class="hero-benefit-kicker">최대혜택분양가</span>
+                <strong class="hero-benefit-main">5억대부터~</strong>
+              </div>
+              <div class="unified-benefit-row">
+                <span class="hero-benefit-kicker">준공 완료 · 즉시 입주</span>
+                <strong class="hero-benefit-main">4천만원으로 즉시 입주가능</strong>
+              </div>
+              <div class="unified-benefit-row">
+                <span class="hero-benefit-kicker">파격 금융 혜택</span>
+                <strong class="hero-benefit-main">잔금유예 최대 29.6%</strong>
+              </div>
+              <div class="unified-benefit-row">
+                <span class="hero-benefit-kicker">하이엔드 무상 혜택</span>
+                <strong class="hero-benefit-main">풀옵션 가전가구 제공</strong>
+              </div>
+            </div>
+          </aside>
 
-          <!-- 4 Headline Special Benefits on First Page -->
-          <div class="hero-benefits-grid" aria-label="청라 더리브 티아모 까사 특별 분양 혜택">
-            <div class="hero-benefit-card accent">
-              <span class="hero-benefit-kicker">최대혜택분양가</span>
-              <strong class="hero-benefit-main">5억대부터~</strong>
+          <div class="hero-sky-intro">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span class="hero-badge-text">불 켜진 3개 호실을 클릭해 타입별 평면도를 확인하세요</span>
             </div>
-            <div class="hero-benefit-card">
-              <span class="hero-benefit-kicker">준공 완료 · 즉시 입주</span>
-              <strong class="hero-benefit-main">4천만원으로 즉시 입주가능</strong>
-            </div>
-            <div class="hero-benefit-card">
-              <span class="hero-benefit-kicker">파격 금융 혜택</span>
-              <strong class="hero-benefit-main">잔금유예 최대 29.6%</strong>
-            </div>
-            <div class="hero-benefit-card">
-              <span class="hero-benefit-kicker">하이엔드 무상 혜택</span>
-              <strong class="hero-benefit-main">풀옵션 가전가구 제공</strong>
-            </div>
+            <h1 class="hero-sky-headline">
+              눈앞의 <span>7호선 커낼웨이역</span>, 청라 더리브 티아모 까사
+            </h1>
           </div>
         </div>
-
-        <!-- Single Floor Architectural Unit Selector (Only 3 Type Units Selectable) -->
-        <aside class="floor-selector-card" aria-label="기준층 타입별 3개 호실 선택기">
-          <div class="floor-card-head">
-            <div>
-              <p class="overline">SINGLE FLOOR · UNIT SELECTOR</p>
-              <h2 class="floor-card-title">기준층 타입별 호실 선택</h2>
-            </div>
-            <span class="floor-tag">3 TYPES ACTIVE</span>
-          </div>
-          <p class="floor-instruction">
-            한 층의 5개 호실 중 대표 <strong>3개 타입 호실(76㎡ · 84㎡A · 84㎡B)</strong>만 선택할 수 있습니다.
-            호실을 클릭하면 타입별 평면도와 상세 정보로 전환됩니다.
-          </p>
-
-          <!-- Real V-Wing Tower Single Floor Plate Footprint (Matched 1:1 to Official KEYMAP & 배치도) -->
-          <div class="floorplate-stage">
-            <svg class="floorplate-svg" viewBox="0 0 420 258" role="img" aria-label="청라 더리브 티아모 까사 실제 기준층 V자형 호실 배치 도면: 우측 1호 76㎡, 2호 84㎡A, 남향 코너 3호 84㎡B 선택 가능">
-              <!-- Outer Building Contour (V-shape opening North, South apex facing Canal Way) -->
-              <path d="M68 98 L114 52 L176 114 L210 80 L244 114 L306 52 L352 98 L210 240 Z"
-                    fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-
-              <!-- Central Core (Elevator & Hallway inside upper V-notch) -->
-              <polygon points="210,80 242,112 210,144 178,112"
-                       fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
-              <text x="210" y="110" text-anchor="middle" class="core-label">ELEV</text>
-              <text x="210" y="121" text-anchor="middle" class="core-label">CORE</text>
-
-              <!-- UNIT 5: 76㎡ Symmetric (Top-Left NW, LOCKED / NON-SELECTABLE) -->
-              <g aria-hidden="true">
-                <polygon class="unit-poly locked"
-                         points="74,98 114,58 158,102 118,142" />
-                <text x="116" y="98" text-anchor="middle" class="unit-label-locked">5호 (대칭)</text>
-                <text x="116" y="112" text-anchor="middle" class="unit-label-locked">76 동일</text>
-              </g>
-
-              <!-- UNIT 4: 84㎡A Symmetric (Mid-Left SW, LOCKED / NON-SELECTABLE) -->
-              <g aria-hidden="true">
-                <polygon class="unit-poly locked"
-                         points="121,145 160,105 207,152 168,192" />
-                <text x="164" y="147" text-anchor="middle" class="unit-label-locked">4호 (대칭)</text>
-                <text x="164" y="161" text-anchor="middle" class="unit-label-locked">84A 동일</text>
-              </g>
-
-              <!-- UNIT 3: 84㎡B Corner Apex (Bottom South facing Canal Way, SELECTABLE) -->
-              <g class="floor-unit-group" data-unit="84B" tabindex="0" role="button" aria-label="3호 84B 남향 코너 타입 선택하여 평면도 보기">
-                <polygon class="unit-poly selectable" data-unit="84B"
-                         points="210,155 250,194 210,234 170,194" />
-                <text x="210" y="192" text-anchor="middle" class="unit-label-main">84㎡B</text>
-                <text x="210" y="207" text-anchor="middle" class="unit-label-sub">3호 · 선택</text>
-              </g>
-
-              <!-- UNIT 2: 84㎡A (Mid-Right SE, SELECTABLE) -->
-              <g class="floor-unit-group" data-unit="84A" tabindex="0" role="button" aria-label="2호 84A 타입 선택하여 평면도 보기">
-                <polygon class="unit-poly selectable" data-unit="84A"
-                         points="213,152 260,105 299,145 252,192" />
-                <text x="256" y="146" text-anchor="middle" class="unit-label-main">84㎡A</text>
-                <text x="256" y="161" text-anchor="middle" class="unit-label-sub">2호 · 선택</text>
-              </g>
-
-              <!-- UNIT 1: 76㎡ (Top-Right NE, SELECTABLE) -->
-              <g class="floor-unit-group" data-unit="76" tabindex="0" role="button" aria-label="1호 76제곱미터 타입 선택하여 평면도 보기">
-                <polygon class="unit-poly selectable" data-unit="76"
-                         points="262,102 306,58 346,98 302,142" />
-                <text x="304" y="98" text-anchor="middle" class="unit-label-main">76㎡</text>
-                <text x="304" y="113" text-anchor="middle" class="unit-label-sub">1호 · 선택</text>
-              </g>
-
-              <!-- North Compass (Top-Left, matching official 배치도) -->
-              <g transform="translate(32, 30)" aria-hidden="true">
-                <circle cx="0" cy="0" r="13" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
-                <path d="M0 -9 L3 -3 L-3 -3 Z" fill="#f0dfc2" />
-                <text x="0" y="6.5" text-anchor="middle" fill="#f0dfc2" font-size="9" font-family="JetBrains Mono" font-weight="700">N</text>
-              </g>
-
-              <!-- Canal Way Direction Indicator (South) -->
-              <text x="210" y="253" text-anchor="middle" fill="rgba(240,223,194,0.68)" font-size="9.5" font-weight="600">▼ 커낼웨이 수변 방향 (남향)</text>
-            </svg>
-
-            <div class="floorplate-legend">
-              <div class="legend-group">
-                <span class="legend-item"><span class="legend-swatch active"></span>선택 가능 (3개 타입)</span>
-                <span class="legend-item"><span class="legend-swatch locked"></span>대칭 호실 (비활성)</span>
-              </div>
-              <span>클릭 시 평면도 전환 ↗</span>
-            </div>
-          </div>
-
-          <!-- Direct 3-Type Selector Buttons -->
-          <div class="hero-type-pills">
-            <button type="button" class="hero-type-btn" data-unit="76">
-              <span class="hero-type-btn-top"><span>76㎡</span><span class="hero-type-btn-arrow">↗</span></span>
-              <span class="hero-type-btn-meta">1군 · 208실</span>
-            </button>
-            <button type="button" class="hero-type-btn" data-unit="84A">
-              <span class="hero-type-btn-top"><span>84㎡A</span><span class="hero-type-btn-arrow">↗</span></span>
-              <span class="hero-type-btn-meta">2군 · 208실</span>
-            </button>
-            <button type="button" class="hero-type-btn" data-unit="84B">
-              <span class="hero-type-btn-top"><span>84㎡B</span><span class="hero-type-btn-arrow">↗</span></span>
-              <span class="hero-type-btn-meta">2군 · 104실</span>
-            </button>
-          </div>
-        </aside>
       </div>
 
       <!-- STATE B: Transitioned Floor Plan View + Crisp White Spec Card -->
@@ -741,7 +675,7 @@
           <button type="button" class="tab-pill" data-int-filter="84B">84㎡B 실사</button>
         </div>
 
-        <div class="interior-grid reveal" id="interiorGrid"></div>
+        <div class="interior-grid" id="interiorGrid"></div>
       </div>
     </section>
 
